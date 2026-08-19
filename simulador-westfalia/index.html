@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulador </title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="dashboard-shell">
+      <header class="topbar">
+        <div class="title-wrap">
+          <span class="led"></span>
+          <h1>Simulador de Processo - </h1>
+        </div>
+        <div class="window-actions">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </header>
+
+      <main class="plant-grid">
+        <section class="left-column">
+          <div class="panel gauge-panel">
+            <div class="panel-label">PI - PRESSÃO 142/2</div>
+            <div class="gauge">
+              <div class="gauge-scale"></div>
+              <div class="gauge-needle" id="gaugeNeedle"></div>
+              <div class="gauge-center"></div>
+            </div>
+            <div class="pressure-readout">
+              <span id="pressureValue">410</span>
+              <small></small>
+            </div>
+          </div>
+
+          <div class="panel machine-panel">
+            <div class="machine-title">WESTFALIA</div>
+            <div class="separator-ellipse"></div>
+            <div class="machine-subtitle">SEPARADORA</div>
+            <div class="machine-flow west-flow"></div>
+          </div>
+
+          <div class="panel under-panel">
+            <div class="small-label">UNDER WESTFALIA</div>
+            <div class="meter-track">
+              <div class="meter-fill cyan" id="westValveFill"></div>
+            </div>
+            <div class="big-value" id="westValveValue">41%</div>
+          </div>
+        </section>
+
+        <section class="center-column">
+          <div class="panel process-placeholder-panel">
+            <div class="process-header">
+              <span>ESTADO DO PROCESSO</span>
+            </div>
+            <div class="process-placeholder">
+              <div class="status-dot"></div>
+              <span>Westfalia / Merco / Underflow</span>
+            </div>
+          </div>
+        </section>
+
+        <aside class="right-column">
+          <div class="panel alarm-panel" id="alarmBox">ALARME: MERCO EM AUTOMAÇÃO</div>
+
+          <div class="panel unit-panel">
+            <div class="panel-mini-title">MERCO DE GLÚTEN</div>
+            <div class="mini-label">UNDER GLÚTEN</div>
+            <div class="big-unit-value" id="glutenUnderLabel">42%</div>
+            <div class="motor-block">
+              <div class="motor-label">MOTOR</div>
+              <div class="motor-assembly">
+                <div class="motor-body">
+                  <div class="motor-core" id="glutenMotorRotor"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel control-panel">
+            <div class="control-title">ESTADO: AUTOMAÇÃO MERCO</div>
+            <div class="info-row">
+              <span>UNDER GLÚTEN</span>
+              <strong id="mercoUnderLabel">100%</strong>
+            </div>
+            <div class="info-row">
+              <span>Vazão</span>
+              <strong id="feedFlowLabel">35%</strong>
+            </div>
+            <div class="meter-track orange-track">
+              <div class="meter-fill orange" id="mercoValveFill"></div>
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="bottom-panel">
+        <div class="scenario-line">
+          Cenário: Westfalia em <span id="scenarioPressure">410</span> kPa / Under Westfalia
+          <span id="scenarioUnder">41%</span> | Under Glúten
+          <span id="scenarioGlutenUnder">42%</span>
+        </div>
+        <div class="scenario-line warning">
+          Falha: pressão cai para 200 kPa, Westfalia abre o under para 50% e Merco/Glúten reage com
+          under 100% e alimentação 35%.
+        </div>
+      </footer>
+
+      <div class="controls">
+        <button id="pauseBtn">⏸ Pausar Oscilação</button>
+        <button id="resetBtn" class="secondary">↺ Resetar</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
